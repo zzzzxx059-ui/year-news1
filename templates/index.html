@@ -93,7 +93,7 @@
     .hw-title {
         font-size: 0.85rem;
         font-weight: 900;
-        color: #f8fafc;
+        color: #F5F9F6;
         display: flex;
         align-items: center;
         gap: 5px;
@@ -114,11 +114,11 @@
         justify-content: space-between;
     }
     .weather-picker-label { display:block; font-size:.7rem; margin-top:3px; color:#fff; }
-    .weather-city-select { width:100%; max-width:290px; background:rgba(255,255,255,.95); color:#17243a; border:1px solid #cbd5e1; border-radius:7px; padding:4px 7px; font-family:'Cairo',Tahoma,Arial,sans-serif; font-size:.78rem; direction:rtl; cursor:pointer; }
+    .weather-city-select { width:100%; max-width:290px; background:rgba(255,255,255,.95); color:#153B32; border:1px solid #C5D8CE; border-radius:7px; padding:4px 7px; font-family:'Cairo',Tahoma,Arial,sans-serif; font-size:.78rem; direction:rtl; cursor:pointer; }
     .weather-city-select:focus { outline:2px solid #facc15; }
     .weather-search-row { display:flex; gap:4px; margin-top:5px; }
-    .weather-search-row input { min-width:0; width:100%; padding:4px 6px; background:#fff; color:#17243a; border:1px solid #cbd5e1; border-radius:6px; font-size:.69rem; }
-    .weather-search-row button { flex-shrink:0; border:0; border-radius:6px; background:#facc15; color:#17243a; font-weight:800; cursor:pointer; padding:2px 9px; font-size:.72rem; }
+    .weather-search-row input { min-width:0; width:100%; padding:4px 6px; background:#fff; color:#153B32; border:1px solid #C5D8CE; border-radius:6px; font-size:.69rem; }
+    .weather-search-row button { flex-shrink:0; border:0; border-radius:6px; background:#facc15; color:#153B32; font-weight:800; cursor:pointer; padding:2px 9px; font-size:.72rem; }
     .header-weather-card { max-width:380px; }
 </style>
 
@@ -131,7 +131,7 @@
     <div id="hCloud" class="header-cloud-glow"><i class="fas fa-cloud-showers-heavy"></i></div>
 
     <div class="header-weather-info">
-        <div class="hw-title"><i class="fas fa-globe-asia" style="color:#fecaca;"></i> الطقس حول العالم</div>
+        <div class="hw-title"><i class="fas fa-globe-asia" style="color:#FFE0A3;"></i> الطقس حول العالم</div>
         <label for="worldWeatherCity" class="weather-picker-label">اختر المدينة</label>
         <select id="worldWeatherCity" class="weather-city-select" aria-label="اختر مدينة لعرض الطقس">
             <optgroup label="آسيا">
@@ -186,11 +186,13 @@
 {% endblock %}
 
 {% block content %}
+{% set political_section = current_category in ["ثقافية", "الثقافية", "سياسية", "السياسية", "سياسي", "سياسة", "السياسة", "أخبار سياسية", "الأخبار السياسية"] %}
+{% set section_category = "سياسية" if political_section else current_category %}
 <style>
     /* الشريط الإخباري */
     .ticker-wrapper {
         display: flex;
-        background: #1e293b;
+        background: #183C32;
         color: #fff;
         align-items: center;
         border-bottom: 2px solid var(--primary-red);
@@ -198,8 +200,8 @@
         height: 48px;
     }
     .ticker-title {
-        background: var(--primary-red);
-        color: #fff;
+        background: var(--gold-accent);
+        color: #183C32;
         padding: 0 20px;
         height: 100%;
         display: flex;
@@ -238,10 +240,10 @@
         transition: color 0.2s ease;
     }
     .ticker-item:hover {
-        color: #fca5a5;
+        color: #FFD28A;
     }
     .ticker-logo {
-        color: var(--primary-red);
+        color: var(--gold-accent);
         margin-right: 12px;
         font-size: 1.1rem;
     }
@@ -251,7 +253,7 @@
         position: relative;
         width: 100%;
         height: 480px;
-        background: #08111d;
+        background: #064337;
         overflow: hidden;
         margin-bottom: 25px;
     }
@@ -266,7 +268,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        background: #060d17;
+        background: #06392F;
     }
     .slide.active { transform: translateX(0); z-index: 2; }
     .slide.prev { transform: translateX(-100%); z-index: 1; }
@@ -274,14 +276,14 @@
         width: 100%;
         height: 100%;
         object-fit: contain;
-        background: radial-gradient(circle, #102138 0%, #060d17 100%);
+        background: radial-gradient(circle, #08634F 0%, #06392F 100%);
     }
     .slide-caption {
         position: absolute;
         bottom: 0;
         right: 0;
         left: 0;
-        background: linear-gradient(to top, rgba(6, 13, 23, 0.95) 0%, rgba(6, 13, 23, 0.7) 60%, transparent 100%);
+        background: linear-gradient(to top, rgba(6, 57, 47, 0.95) 0%, rgba(6, 57, 47, 0.7) 60%, transparent 100%);
         padding: 40px 5% 20px;
         color: #fff;
         z-index: 3;
@@ -292,7 +294,7 @@
         transform: translateY(-50%);
         width: 45px;
         height: 45px;
-        background: rgba(200, 16, 46, 0.85);
+        background: rgba(8, 127, 104, 0.85);
         color: #fff;
         border: none;
         border-radius: 50%;
@@ -305,7 +307,7 @@
         transition: background 0.3s, transform 0.2s;
     }
     .slider-arrow:hover {
-        background: #900c1e;
+        background: #065B49;
         transform: translateY(-50%) scale(1.1);
     }
     .slider-arrow.prev-btn { right: 20px; }
@@ -351,14 +353,14 @@
 
 <div class="container">
 
-    <h1 style="border-right: 5px solid var(--primary-red); padding-right: 12px; margin: 20px 0 25px; font-size: 1.7rem; font-weight: 900; color: #0f2c59;">
-        {% if current_category %} قسم أخبار {{ current_category }} - يير نيوز {% else %} آخر الأخبار والتقارير  {% endif %}
+    <h1 style="border-right: 5px solid var(--gold-accent); padding-right: 12px; margin: 20px 0 25px; font-size: 1.7rem; font-weight: 900; color: #075B49;">
+        {% if political_section %} الأخبار السياسية - يير نيوز {% elif current_category %} قسم أخبار {{ current_category }} - يير نيوز {% else %} آخر الأخبار والتقارير  {% endif %}
     </h1>
 
     <div class="news-grid">
         {% for news in news_list %}
         <article class="news-card">
-            <div class="card-img-wrapper" style="background: #0b192c; height: 190px; overflow: hidden; display: flex; align-items: center; justify-content: center; position: relative;">
+            <div class="card-img-wrapper" style="background: #075044; height: 190px; overflow: hidden; display: flex; align-items: center; justify-content: center; position: relative;">
                 <img src="{{ url_for('serve_news_image', news_id=news._id) }}" alt="صورة خبر: {{ news.title }}" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;">
                 <div class="card-category-badge" style="position: absolute; top: 10px; right: 10px; background: var(--primary-red); color: #fff; padding: 3px 10px; border-radius: 4px; font-size: 0.75rem; font-weight: bold;">{{ news.category }}</div>
             </div>
@@ -367,8 +369,8 @@
                     <a href="/news/{{ news._id }}-{{ news.title | slugify }}" style="color: inherit; text-decoration: none;">{{ news.title }}</a>
                 </h3>
                 <p class="card-summary">{{ news.details }}</p>
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 10px; border-top: 1px solid #f1f5f9;">
-                    <span style="font-size: 0.8rem; color: #94a3b8;"><i class="far fa-clock"></i> {{ news.created_at | format_date }}</span>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 10px; border-top: 1px solid #E7EFE9;">
+                    <span style="font-size: 0.8rem; color: #9DB9AD;"><i class="far fa-clock"></i> {{ news.created_at | format_date }}</span>
                     <a href="/news/{{ news._id }}-{{ news.title | slugify }}" class="btn-read-more">
                         اقرأ التفاصيل <i class="fas fa-arrow-left"></i>
                     </a>
@@ -386,15 +388,15 @@
     {% if total_pages > 1 %}
     <div class="pagination">
         {% if page > 1 %}
-            <a href="?page={{ page - 1 }}{% if current_category %}&category={{ current_category }}{% endif %}" class="page-btn">السابق</a>
+            <a href="?page={{ page - 1 }}{% if current_category %}&category={{ section_category }}{% endif %}" class="page-btn">السابق</a>
         {% endif %}
         
         {% for p in range(1, total_pages + 1) %}
-            <a href="?page={{ p }}{% if current_category %}&category={{ current_category }}{% endif %}" class="page-btn {% if p == page %}active{% endif %}">{{ p }}</a>
+            <a href="?page={{ p }}{% if current_category %}&category={{ section_category }}{% endif %}" class="page-btn {% if p == page %}active{% endif %}">{{ p }}</a>
         {% endfor %}
 
         {% if page < total_pages %}
-            <a href="?page={{ page + 1 }}{% if current_category %}&category={{ current_category }}{% endif %}" class="page-btn">التالي</a>
+            <a href="?page={{ page + 1 }}{% if current_category %}&category={{ section_category }}{% endif %}" class="page-btn">التالي</a>
         {% endif %}
     </div>
     {% endif %}
