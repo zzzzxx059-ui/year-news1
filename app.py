@@ -368,6 +368,34 @@ def serve_news_image(news_id):
 # الصفحة الرئيسية
 # =========================================================
 
+# =========================================================
+# ربط القسم السياسي بالقسم الثقافي القديم دون تعديل البيانات القديمة
+# =========================================================
+POLITICAL_CATEGORY_PATTERN = r'^\s*(?:(?:أخبار|اخبار|الأخبار|الاخبار|الشؤون|شؤون)\s+)?(?:ال)?سياس(?:ة|ي|ية|ه|يه)\s*$'
+LEGACY_CULTURAL_CATEGORY_PATTERN = r'^\s*(?:(?:أخبار|اخبار|الأخبار|الاخبار|الشؤون|شؤون)\s+)?(?:ال)?ثقاف(?:ة|ي|ية|ه|يه)\s*$'
+
+
+def is_political_section(category):
+    value = str(category or '').strip()
+    return bool(
+        re.fullmatch(POLITICAL_CATEGORY_PATTERN, value, re.IGNORECASE)
+        or re.fullmatch(LEGACY_CULTURAL_CATEGORY_PATTERN, value, re.IGNORECASE)
+        or value.lower() in ('politics', 'political', 'culture', 'cultural')
+    )
+
+
+def normalize_news_category(category):
+    # القسم الثقافي أُلغي من واجهة النشر، لذلك تُعامل قيمته القديمة
+    # عند النشر أو إعادة التصنيف باعتبارها رابطاً للقسم السياسي الجديد.
+    if is_political_section(category):
+        return 'سياسية'
+    return category
+
+
+def political_news_query():
+    return {"category": {"$regex": r"(?:" + POLITICAL_CATEGORY_PATTERN + r"|^\s*(?:politics|political)\s*$)", "$options": "i"}}
+
+
 @app.route('/')
 def index():
 
@@ -441,6 +469,23 @@ def index():
             query = {
                 "category": category
             }
+
+    # الرابط الثقافي القديم يعرض الأخبار السياسية فقط، دون حذف أي سجل.
+    if is_political_section(category):
+        query = political_news_query()
+        # منع الأخبار الثقافية من الظهور في السلايدر داخل القسم السياسي.
+        slider_news = list(
+            db.news.find({**query, "in_slider": 1})
+            .sort("created_at", -1)
+            .limit(5)
+        )
+        # إبقاء الشريط العام كما هو، مع تصفية أخبار الطوارئ البديلة فقط.
+        if not db.ticker_news.find_one():
+            breaking_news = list(
+                db.news.find({**query, "is_breaking": 1})
+                .sort("created_at", -1)
+                .limit(10)
+            )
 
     total_news = db.news.count_documents(query)
 
@@ -1228,6 +1273,7 @@ def add_news():
     details = request.form['details']
 
     category = request.form['category']
+    category = normalize_news_category(category)
 
     color = request.form.get(
         'color',
@@ -1302,6 +1348,18 @@ def edit_news(news_id):
     details = request.form['details']
 
     category = request.form['category']
+    # لا تُحوّل خبراً ثقافياً قديماً إلى سياسي عند تعديل عنوانه فقط.
+    if is_political_section(category):
+        if re.fullmatch(POLITICAL_CATEGORY_PATTERN, category.strip(), re.IGNORECASE) or category.strip().lower() in ('politics', 'political'):
+            category = 'سياسية'
+        elif ObjectId.is_valid(news_id):
+            old_news = db.news.find_one({"_id": ObjectId(news_id)}, {"category": 1})
+            old_category = (old_news or {}).get('category', '')
+            if not (re.fullmatch(LEGACY_CULTURAL_CATEGORY_PATTERN, str(old_category).strip(), re.IGNORECASE) or str(old_category).strip().lower() in ('culture', 'cultural')):
+                category = normalize_news_category(category)
+            else:
+                category = old_category
+
 
     color = request.form.get(
         'color',
