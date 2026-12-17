@@ -20,13 +20,13 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google-adsense-account" content="ca-pub-1632368230954022">
+    <meta name="google-adsense-account" content="ca-pub-6716978301705670">
 
     <!-- عنوان الصفحة -->
     <title>{% block title %}year news | أحداث العالم {% endblock %}</title>
 
     <!-- 🌐 وسوم Google SEO الأساسية -->
-    <meta name="description" content="{% block meta_desc %}يyear news - أخبار العالم  لحظة بلحظة، مع تغطية سياسية واجتماعية واقتصادية ورياضية ومجتمعية.{% endblock %}">
+    <meta name="description" content="{% block meta_desc %}يير نيوز | أخبار السنة - أخبار العالم لحظة بلحظة، وتغطية سياسية واجتماعية واقتصادية ورياضية.{% endblock %}">
 
     <meta name="keywords" content="يير نيوز, أخبار سنة, اخبار العالم, العالم اسياء اليوم, أخبارالعالم , احداث اليوم , اخبار الدول العربية, العالم اليوم, الخليج , الشرق الاوسط, افريقيا, اسيا, اسياء,قارة">
 
@@ -41,8 +41,6 @@
     <!-- 🌐 معلومات إضافية لمحركات البحث -->
     <meta name="theme-color" content="#087F68">
     <meta name="language" content="Arabic">
-    <meta name="geo.region" content="SD-NR">
-    <meta name="geo.placename" content="Shendi, River Nile State, Sudan">
 
     <!-- أيقونة الموقع -->
     <link rel="icon" type="image/png" href="{{ url_for('static', filename='uploads/logo.png') }}">
@@ -103,7 +101,7 @@
         "@type": "PostalAddress",
         "addressLocality": "السعودية",
         "addressRegion": "السعودية",
-        "addressCountry": "ksa"
+        "addressCountry": "SA"
       }
     }
     </script>
@@ -670,6 +668,11 @@
             color: #fff !important;
         }
     </style>
+    <!-- Google AdSense -->
+    {% if request.endpoint in ["index", "news_detail"] %}
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6716978301705670"
+     crossorigin="anonymous"></script>
+    {% endif %}
 </head>
 
 <body>
@@ -724,14 +727,14 @@
 
                 <div class="slogan-title">
                     يير نيوز
-                    <span>العالم امام عينيك</span>
+                    <span>العالم أمام عينيك</span>
                 </div>
 
                 <div class="slogan-cities">
 
                     <i class="fas fa-water"></i>
 
-                    (الشرق الاوسط - افريقيا - قارة اسياء - الخليج - امريكيا)
+                    (الشرق الأوسط - أفريقيا - آسيا - الخليج - أمريكا)
 
                 </div>
 
@@ -915,7 +918,7 @@
 
                     <li>
                         <i class="fas fa-envelope"></i>
-                        info@year-news.sd
+                        <a href="mailto:info@year-news.sd">info@year-news.sd</a>
                     </li>
 
                     <li>
@@ -963,11 +966,8 @@
 
         <div>
 
-            نحن نستخدم ملفات تعريف الارتباط (Cookies)
-            لتحسين تجربة تصفحك وتقديم إعلانات مخصصة
-            عبر شبكة Google AdSense.
-
-            باستمرارك في تصفح الموقع، فإنك توافق على
+            قد يستخدم الموقع وخدمات Google ملفات تعريف الارتباط للتحليلات والإعلانات.
+            لمعرفة كيفية إدارة اختياراتك، راجع
 
             <a
                 href="/privacy-policy"
@@ -986,7 +986,7 @@
         >
 
             <i class="fas fa-check"></i>
-            موافق ومتابعة
+            إغلاق التنبيه
 
         </button>
 
@@ -1002,8 +1002,8 @@
         function acceptCookies() {
 
             localStorage.setItem(
-                "shendiCookiesConsent",
-                "accepted"
+                "yearNewsCookieNoticeDismissed",
+                "dismissed"
             );
 
             document.getElementById(
@@ -1019,7 +1019,7 @@
 
                 if (
                     !localStorage.getItem(
-                        "shendiCookiesConsent"
+                        "yearNewsCookieNoticeDismissed"
                     )
                 ) {
 
@@ -1046,11 +1046,5 @@
 
 
 
-    <!-- ========================================================= -->
-    <!-- Google AdSense -->
-    <!-- ========================================================= -->
-
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6716978301705670"
-     crossorigin="anonymous"></script>
 </body>
 </html>
