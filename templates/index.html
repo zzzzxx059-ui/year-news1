@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
 
-{% block title %}يير نيوز | أخبار العالم  لحظة بلحظة{% endblock %}
+{% block title %}{% if current_category %}أخبار {{ current_category }}{% else %}أخبار العالم لحظة بلحظة{% endif %}{% if page|default(1) > 1 %} - صفحة {{ page }}{% endif %} | يير نيوز{% endblock %}
+{% block canonical_url %}{% if current_category and page|default(1) > 1 %}{{ url_for('index', category=current_category, page=page, _external=True) }}{% elif current_category %}{{ url_for('index', category=current_category, _external=True) }}{% elif page|default(1) > 1 %}{{ url_for('index', page=page, _external=True) }}{% else %}{{ url_for('index', _external=True) }}{% endif %}{% endblock %}
 
 <!-- 🌧️☀️ بطاقة الطقس الحية تظهر شمال الشعار في الهيدر 🌧️☀️ -->
 {% block header_weather %}
@@ -321,9 +322,13 @@
     <div class="ticker-content">
         <div class="ticker-scroll">
             {% for item in breaking_news %}
-                <a href="{% if item.url %}{{ item.url }}{% else %}/news/{{ item._id }}-{{ item.title | slugify }}{% endif %}" class="ticker-item">
-                    {{ item.title }}
-                </a>
+                {% if item.url %}
+                <a href="{{ item.url }}" class="ticker-item">{{ item.title | replace("**", "") | replace("##", "") }}</a>
+                {% elif item.is_breaking %}
+                <a href="/news/{{ item._id }}-{{ item.title | slugify }}" class="ticker-item">{{ item.title | replace("**", "") | replace("##", "") }}</a>
+                {% else %}
+                <span class="ticker-item">{{ item.title | replace("**", "") | replace("##", "") }}</span>
+                {% endif %}
                 <span class="ticker-logo"><i class="fas fa-globe"></i> يير نيوز</span>
             {% endfor %}
         </div>
@@ -368,7 +373,7 @@
                 <h3 class="card-title" style="color: {{ news.color }};">
                     <a href="/news/{{ news._id }}-{{ news.title | slugify }}" style="color: inherit; text-decoration: none;">{{ news.title }}</a>
                 </h3>
-                <p class="card-summary">{{ news.details }}</p>
+                <p class="card-summary">{{ news.details | striptags | truncate(240, true, "…") }}</p>
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 10px; border-top: 1px solid #E7EFE9;">
                     <span style="font-size: 0.8rem; color: #9DB9AD;"><i class="far fa-clock"></i> {{ news.created_at | format_date }}</span>
                     <a href="/news/{{ news._id }}-{{ news.title | slugify }}" class="btn-read-more">
@@ -582,6 +587,5 @@
         fetchHeaderWeather();
     });
 </script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6716978301705670"
-     crossorigin="anonymous"></script>
+
 {% endblock %}
