@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}من نحن | يير نيوز{% endblock %}
+{% block meta_desc %}تعرف على يير نيوز وأهدافها وأقسامها ومبادئها التحريرية.{% endblock %}
+{% block content %}
+<section class="container" style="padding:clamp(18px,4vw,40px);background:#fff;border-radius:10px;margin:30px auto;max-width:900px;line-height:2;overflow-wrap:anywhere;">
+  <h1 style="color:var(--primary-red);margin-bottom:18px;">من نحن</h1>
+  <style>.legal-content h2{font-size:1.15rem;margin:22px 0 8px;color:var(--primary-red)}.legal-content p{margin:0 0 12px}.legal-content ul{padding-right:24px;margin:8px 0 15px}.legal-content a{color:var(--primary-red);text-decoration:underline}</style>
+  <div class="legal-content">
+
+<p>يير نيوز (Year News)، أو أخبار السنة، منصة إعلامية رقمية عربية تهتم بمتابعة الأحداث العالمية والإقليمية وتقديم الأخبار والتقارير للقارئ العربي.</p>
+<h2>رسالتنا</h2><p>نسعى إلى تقريب الأحداث من القارئ وتقديم المعلومات بلغة واضحة، مع الاهتمام بالسياق الذي يساعده على فهم التطورات السياسية والاقتصادية والاجتماعية والرياضية.</p>
+<h2>مجالات التغطية</h2><ul><li>الأخبار السياسية والعلاقات الدولية.</li><li>الأخبار الاقتصادية والأسواق والتطورات المؤثرة على المجتمع.</li><li>الأخبار الاجتماعية والإنسانية.</li><li>الأخبار الرياضية والبطولات.</li></ul>
+<h2>مبادئ التحرير والنشر</h2><p>تهدف الصحيفة إلى التحقق من المعلومات قبل نشرها، والتمييز بين الوقائع والآراء والتحليلات، والإشارة إلى المصادر المتاحة، واحترام حقوق أصحاب المواد والصور. ينبغي مراجعة المحتوى المساعد بالأدوات الرقمية والذكاء الاصطناعي تحريرياً والتحقق من الأسماء والأرقام والتواريخ قبل النشر.</p>
+<h2>التصحيح والتواصل</h2><p>نرحب بملاحظات القراء وتصحيحاتهم وطلبات حق الرد. يُرجى إرسال رابط الخبر وتوضيح الملاحظة عبر <a href="{{ url_for('contact_us') }}">صفحة اتصل بنا</a>. ونعمل على تطوير المحتوى وتجربة القراءة باستمرار.</p>
+
+  </div>
+</section>
+{% endblock %}
