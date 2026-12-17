@@ -407,6 +407,7 @@ def index():
         type=int
     )
 
+    page = max(1, page)
     per_page = 50
 
     skip = (page - 1) * per_page
@@ -666,124 +667,25 @@ def news_detail(news_id, slug=None):
 # الصفحات القانونية والثابتة
 # =========================================================
 
+
 @app.route('/privacy-policy')
 def privacy_policy():
-
-    return render_template_string(
-        """
-        {% extends 'base.html' %}
-
-        {% block content %}
-
-        <div class='container'
-             style='padding:40px; background:#fff; border-radius:10px; margin:30px auto; max-width:900px;'>
-
-            <h1>سياسة الخصوصية</h1>
-
-            <p>
-                نحن نحترم خصوصية زوارنا ونلتزم بحماية بياناتهم...
-            </p>
-
-        </div>
-
-        {% endblock %}
-        """
-    )
+    return render_template('privacy_policy.html')
 
 
 @app.route('/terms')
 def terms_of_service():
-
-    return render_template_string(
-        """
-        {% extends 'base.html' %}
-
-        {% block content %}
-
-        <div class='container'
-             style='padding:40px; background:#fff; border-radius:10px; margin:30px auto; max-width:900px;'>
-
-            <h1>شروط الاستخدام</h1>
-
-            <p>
-                يحكم استخدامكم لموقع يير نيوز هذه الشروط والأحكام...
-            </p>
-
-        </div>
-
-        {% endblock %}
-        """
-    )
+    return render_template('terms.html')
 
 
 @app.route('/about-us')
 def about_us():
-
-    return render_template_string(
-        """
-        {% extends 'base.html' %}
-
-        {% block content %}
-
-        <div class='container'
-             style='padding:40px; background:#fff; border-radius:10px; margin:30px auto; max-width:900px;'>
-
-            <h1>من نحن</h1>
-
-            <p>
-                يير نيوز منصة إعلامية رقمية مستقلة...
-            </p>
-
-        </div>
-
-        {% endblock %}
-        """
-    )
+    return render_template('about.html')
 
 
 @app.route('/contact', methods=['GET', 'POST'])
 def contact_us():
-
-    if request.method == 'POST':
-
-        flash(
-            'تم استلام رسالتكم بنجاح! سيتواصل معكم فريق التحرير قريباً.'
-        )
-
-        return redirect(
-            url_for('contact_us')
-        )
-
-    return render_template_string(
-        """
-        {% extends 'base.html' %}
-
-        {% block content %}
-
-        <div class='container'
-             style='padding:40px; background:#fff; border-radius:10px; margin:30px auto; max-width:900px;'>
-
-            <h1>اتصل بنا</h1>
-
-            <form method='POST'>
-
-                <button
-                    type='submit'
-                    style='background:var(--primary-red); color:#fff; padding:10px 20px; border:none; border-radius:6px;'
-                >
-                    إرسال الرسالة
-                </button>
-
-            </form>
-
-        </div>
-
-        {% endblock %}
-        """
-    )
-
-
-
+    return render_template('contact.html')
 
 
 # =========================================================
@@ -1656,7 +1558,7 @@ def delete_manager(manager_id):
 @app.route('/ads.txt')
 def ads_txt():
     return (
-        "google.com, pub-1632368230954022, DIRECT, f08c47fec0942fa0\n",
+        "google.com, pub-6716978301705670, DIRECT, f08c47fec0942fa0\n",
         200,
         {
             'Content-Type': 'text/plain; charset=utf-8'
