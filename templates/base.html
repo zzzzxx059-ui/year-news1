@@ -670,10 +670,12 @@
         }
     </style>
     <!-- Google AdSense -->
+    {% block adsense_script %}
     {% if request.endpoint in ["index", "news_detail"] %}
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6716978301705670"
      crossorigin="anonymous"></script>
     {% endif %}
+    {% endblock %}
 </head>
 
 <body>
